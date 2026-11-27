@@ -1,9 +1,13 @@
 vite v7.3.8 building client environment for production...
 transforming...
-✓ 13 modules transformed.
+✓ 14 modules transformed.
 rendering chunks...
 computing gzip size...
 dist/index.html                  0.92 kB │ gzip:  0.60 kB
-dist/assets/index-Ay-wYfJr.css  10.33 kB │ gzip:  2.93 kB
-dist/assets/index-n-qJEICp.js   42.64 kB │ gzip: 16.10 kB
-✓ built in 387ms
+dist/calendars/piket-kezia.ics   2.98 kB
+dist/calendars/piket-ahmad.ics  12.29 kB
+dist/calendars/piket-arfan.ics  12.29 kB
+dist/calendars/piket-natan.ics  12.29 kB
+dist/assets/index-CsIK2kCL.css  10.59 kB │ gzip:  2.99 kB
+dist/assets/index-Be1tNNUJ.js   44.14 kB │ gzip: 16.58 kB
+✓ built in 635ms

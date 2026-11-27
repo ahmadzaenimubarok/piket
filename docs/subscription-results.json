@@ -1,0 +1,10 @@
+{
+  "base": "https://konten.ahmadzaenimubarok.my.id/piket-calendar/",
+  "outcomes": [
+    "Primary action opens Google subscription URL without a download",
+    "Four public feed URLs readable without login, exact counts and member isolation",
+    "All requires a member, no team subscription",
+    "Local override never silently links to public subscription"
+  ],
+  "authenticatedGoogleSubscriptionTested": false
+}

@@ -2,6 +2,7 @@ import './styles.css';
 import {parseSchedule,weekday,TASK_LABEL,TEAM,type Assignment} from './data';
 import {members,months,select,summary,nextDuty,jakartaToday,shiftMonth,formatDate,monthLabel,initialState} from './selectors';
 import {exportICS,download} from './ics';
+import {subscriptionLinks} from './subscription';
 import {el,button} from './dom';
 import {renderCalendar,renderAgenda} from './calendar';
 const app=document.querySelector<HTMLDivElement>('#app')!;
@@ -26,7 +27,7 @@ app.innerHTML=`<p id="loading" class="load-error" role="status">Memuat jadwal pi
 <div class="today-strip" id="today-status"></div>
 <div class="schedule-layout"><div><div id="calendar"></div><p id="month-empty" class="empty" hidden>Belum ada jadwal bulan ini.</p></div><aside id="day-detail" aria-label="Detail hari" tabindex="-1" hidden></aside></div>
 </section>
-<div class="export-bar"><button type="button" class="primary" id="export" aria-label="Tambahkan semua jadwal ke kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v4m10-4v4M4 10h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1m7 7v5m-2.5-2.5h5"/></svg>Tambahkan ke kalender</button></div>
+<div class="export-bar"><a class="primary" id="google-shortcut" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v4m10-4v4M4 10h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1m7 7v5m-2.5-2.5h5"/></svg><span id="google-label">Tambahkan ke Google Calendar</span></a><button type="button" class="quiet export-fallback" id="export" aria-label="Unduh semua jadwal sebagai ICS">Unduh ICS</button></div>
 <div class="secondary-tools"><details class="recap"><summary>Rekap jadwal</summary><div class="recap-body"><p id="scope" class="scope"></p><p id="counts" class="muted small"></p><p id="next" class="small next"></p><p class="small muted">Minggu libur. Waktu mengikuti WIB.</p></div></details>
 <details class="data-tools"><summary>Kelola data</summary><div class="tools-body"><p>Impor hanya berlaku di browser ini. Untuk memperbarui jadwal publik, ganti CSV di hosting.</p><div class="tools-actions"><label class="file-label" for="csv-file">Import CSV</label><input id="csv-file" type="file" accept=".csv,text/csv"><a class="quiet" href="./data/template-jadwal.csv" download>Unduh template CSV</a><button type="button" class="quiet" id="reset" hidden>Reset ke jadwal publik</button></div><p class="small muted">UTF-8, maksimal 2 MB. Nomor baris mengacu ke record CSV, header = 1.</p><div id="import-preview" aria-live="polite"></div></div></details></div>
 </main></div>
@@ -77,6 +78,8 @@ function render(){
  const current=rows.filter(r=>r.date===today);
  $('today-status').hidden=!current.length;
  $('today-status').replaceChildren(el('strong','Hari ini'),el('span',formatDate(today,{weekday:'long',day:'numeric',month:'long'})),el('span',current.length?current.map(r=>`${r.task==='masak_nasi'?'Nasi':'Lauk'}: ${r.member}`).join(' · '):weekday(today)===0?'Minggu libur':'Belum ada data','today-assignees'));
+ const shortcut=$<HTMLAnchorElement>('google-shortcut');shortcut.href=member&&!override?subscriptionLinks(member,document.baseURI).google:'#';
+ $('google-label').textContent=override?'Tambahkan ke kalender':'Tambahkan ke Google Calendar';
  $('reset').hidden=!override;
  $<HTMLButtonElement>('prev').disabled=month==='1900-01';
  $<HTMLButtonElement>('next-month').disabled=month==='9998-12';
@@ -91,17 +94,21 @@ function renderExport(){
   const picker=el('select');picker.id='export-member';
   const empty=el('option','Pilih nama');empty.value='';picker.append(empty);
   for(const name of members(rows)){const o=el('option',name);o.value=name;picker.append(o);}
-  picker.addEventListener('change',()=>{if(picker.value){changeMember(picker.value);renderExport();$('download-ics')?.focus();}});
+  picker.addEventListener('change',()=>{if(picker.value){changeMember(picker.value);renderExport();($('google-calendar')??$('download-ics'))?.focus();}});
   host.append(label,picker);return;
  }
  const all=select(rows,member);const local=select(rows,member,month);
  const multi=months(rows).length>1;
  host.append(el('p',`${member} · ${all.length} tugas · ${all.length?formatDate(all[0].date)+' – '+formatDate(all.at(-1)!.date):'Tidak ada tugas'}`,'export-summary'));
- host.append(el('p','Satu file, seluruh jadwal. Event sepanjang hari.','small muted'));
- if(override)host.append(el('p','File memakai dataset impor lokal di browser ini.','notice'));
+ if(!override){
+  const links=subscriptionLinks(member,document.baseURI);const google=el('a','Buka Google Calendar','primary full');google.id='google-calendar';google.href=links.google;google.target='_blank';google.rel='noopener noreferrer';host.append(google);
+  host.append(el('p','Konfirmasi di Google untuk menambahkan kalender piket terpisah (read-only). Gunakan browser desktop jika aplikasi HP tidak mendukung.','small muted export-hint'));
+  const fallback=el('details',undefined,'subscription-help');fallback.append(el('summary','Tidak terbuka? Pakai URL kalender'));const label=el('label','Google Calendar desktop → Kalender lain → Dari URL');label.htmlFor='feed-url';const input=el('input');input.type='text';input.id='feed-url';input.readOnly=true;input.value=links.feed;fallback.append(label,input);host.append(fallback);
+ }
+ if(override)host.append(el('p','Dataset lokal hanya tersedia di browser ini. Gunakan unduh ICS; Google tidak dapat membaca data lokal.','notice'));
  const done=el('p','','small');done.id='download-status';done.setAttribute('role','status');
  function trigger(scope?:string){try{const result=exportICS(rows,member,scope);download(result.content,result.filename,'text/calendar;charset=utf-8');done.textContent=`File ${result.filename} disiapkan (${result.count} event). Jadwal belum otomatis tersimpan: impor file tersebut ke kalender tujuan.`;}catch(e){done.textContent=String(e)}}
- const primary=button('Unduh ICS · '+all.length+' tugas',()=>trigger(),'primary full');primary.id='download-ics';primary.disabled=!all.length;host.append(primary);
+ const primary=button('Unduh ICS · '+all.length+' tugas',()=>trigger(),(override?'primary':'quiet')+' full');primary.id='download-ics';primary.disabled=!all.length;host.append(primary);
  if(multi){const secondary=button(`Bulan ini saja · ${monthLabel(month)} · ${local.length} tugas`,()=>trigger(month),'quiet full');secondary.disabled=!local.length;host.append(secondary);}
  host.append(done);
  const guide=el('details',undefined,'calendar-guide');guide.append(el('summary','Cara impor & pengingat'));
@@ -145,6 +152,7 @@ async function previewFile(){
   },'quiet'));
  }catch{if(generation===importGeneration)host.replaceChildren(el('p','File gagal dibaca. Pilih ulang file CSV. Dataset lama tetap digunakan.','error'));}
 }
+$('google-shortcut').addEventListener('click',event=>{if(!member||override){event.preventDefault();showExport();}});
 $('export').addEventListener('click',showExport);$('close-export').addEventListener('click',()=>dialog.close());
 $('close-share').addEventListener('click',()=>$<HTMLDialogElement>('share-dialog').close());
 $('share').addEventListener('click',share);

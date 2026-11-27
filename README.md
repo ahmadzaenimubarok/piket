@@ -4,8 +4,20 @@ Website publik ringan untuk jadwal piket masak. Tanpa login, database, backend a
 **Aplikasi live:** https://konten.ahmadzaenimubarok.my.id/piket-calendar/
 
 ## Menggunakan
+### Google Calendar — tanpa unduh file
 1. Pilih nama anggota.
-2. Klik **Tambahkan semua jadwal ke kalender**.
+2. Klik **Tambahkan ke Google Calendar**. Browser membuka Google; login Google mungkin diperlukan.
+3. Konfirmasi langganan kalender piket terpisah (read-only). Jadwal tidak disalin ke kalender utama.
+
+Feed publik statis dibuat saat `npm run build` di `dist/calendars/piket-{member}.ics`, berisi **seluruh** tugas anggota pada CSV publik. Tidak perlu backend/OAuth aplikasi. Perubahan CSV perlu build dan redeploy; waktu refresh ditentukan Google, bukan real-time dan tidak dijamin aplikasi. Dukungan penambahan lewat aplikasi HP tidak seragam; Google mendokumentasikan jalur browser desktop.
+
+Link shortcut memakai `https://calendar.google.com/calendar/render?cid=webcal://...`. Format shortcut ini bukan kontrak API Google yang terdokumentasi resmi; bila tidak bekerja, buka **Unduh ICS → Tidak terbuka? Pakai URL kalender**, lalu tambahkan URL HTTPS via Google Calendar desktop → Kalender lain → Dari URL. Tidak perlu mengimpor file lewat jalur URL ini.
+
+Impor dataset lokal tidak dipublikasikan sebagai feed. Saat override lokal aktif, tombol beralih ke ekspor ICS agar tidak diam-diam menambahkan jadwal publik yang berbeda.
+
+### Unduh ICS — fallback / kalender lain
+1. Pilih nama anggota.
+2. Klik **Unduh ICS**.
 3. Klik **Unduh ICS**. Satu file memuat semua tugas anggota di seluruh dataset, termasuk bulan lain. Bila dataset multi-bulan, tersedia pilihan sekunder **Bulan ini saja**.
 4. Impor file ke aplikasi kalender (langkah ini dilakukan di luar aplikasi).
 
@@ -57,6 +69,19 @@ TEST_URL=https://example.com/piket-calendar/ npm run test:browser
 3. Jalankan test. Asersi seed pada tests sengaja mengunci jadwal awal; bila dataset resmi baru, perbarui fixture/asersi yang sesuai secara sadar.
 4. `npm run build`, deploy **seluruh isi dist/**. Pengguna dengan override lokal perlu reset untuk melihat versi publik terbaru.
 
+## Feed kalender publik
+Build menghasilkan `dist/calendars/piket-ahmad.ics` dan feed setiap anggota lain dari **seluruh CSV publik**. Deploy folder calendars/ beserta semua output dist. Sajikan `.ics` dengan `Content-Type: text/calendar`, tanpa login atau redirect ke HTML fallback; file yang tidak ada harus 404. Google mengambil URL ini dari servernya, bukan browser pengguna. Caching/refresh Google tetap di luar kendali aplikasi. Contoh nginx tambahan di server block situs:
+
+```nginx
+location ^~ /piket-calendar/calendars/ {
+    types { text/calendar ics; }
+    default_type text/calendar;
+    add_header Cache-Control "no-cache";
+    try_files $uri =404;
+}
+```
+Untuk deployment domain root ganti prefix menjadi `/calendars/`.
+
 ## Deployment statis
 `vite.config.ts` memakai `base: './'`: mendukung domain root maupun subfolder. URL subfolder harus diakhiri `/`. Upload **isi** `dist/`, bukan source root. Tidak ada proses Node yang perlu berjalan saat produksi.
 
@@ -91,7 +116,7 @@ Cek halaman, JS/CSS, CSV, template, lalu ulangi suite browser pada URL live. Sta
 
 Event all-day: UID stabil dari assignment_id, DTSTAMP UTC, DTSTART date, DTEND hari berikutnya exclusive, CRLF, escaping, line folding UTF-8 ≤75 octet dan alarm DISPLAY -PT6H. Konteks WIB/Asia/Jakarta, tetapi all-day mengikuti timezone kalender penerima. Target alarm adalah H-1 18.00 waktu lokal kalender. Provider dapat mengabaikan VALARM: **cek/atur reminder all-day H-1 pukul 18.00** pada kalender tujuan. Aplikasi tidak mengirim reminder.
 
-Sebaiknya pakai kalender khusus Piket. Impor ulang bisa menimbulkan duplikasi; UID stabil **tidak menjamin** deduplikasi semua provider. Tidak ada sinkronisasi otomatis atau dua arah, push, generator, pertukaran jadwal, atau akun.
+Sebaiknya pakai kalender khusus Piket. Impor ulang bisa menimbulkan duplikasi; UID stabil **tidak menjamin** deduplikasi semua provider. Tidak ada sinkronisasi dua arah, push, generator, pertukaran jadwal, atau akun aplikasi. Langganan feed publik dapat diperbarui oleh Google sesuai jadwal refresh-nya; file ICS hasil unduh tidak tersinkron.
 
 Impor langsung ke akun Google/Apple/Outlook dan alarm provider **belum diuji** karena tidak ada sesi kalender pribadi yang tersedia. Android diuji melalui emulasi Chromium, **bukan perangkat fisik**. Rincian di `docs/qa.md`.
 

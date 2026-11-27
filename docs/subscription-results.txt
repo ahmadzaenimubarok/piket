@@ -1,0 +1,4 @@
+PASS Primary action opens Google subscription URL without a download
+PASS Four public feed URLs readable without login, exact counts and member isolation
+PASS All requires a member, no team subscription
+PASS Local override never silently links to public subscription

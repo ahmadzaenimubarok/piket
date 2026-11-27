@@ -1,5 +1,7 @@
 # Hasil QA — Piket Calendar
 
+> Bagian berikut mencatat baseline awal. Revisi clean UI dan redirect Google didokumentasikan pada `ui-cleanup.md` dan `google-calendar-subscription.md`. Suite terkini: 36 unit test; log build/unit/browser di folder ini diperbarui saat verifikasi live. Pengujian redirect tidak membuktikan konfirmasi langganan di akun Google.
+
 Dijalankan 27 November 2026, Node 26.12.1, Chromium headless (Playwright), Linux. URL yang diuji ulang setelah deployment: **https://konten.ahmadzaenimubarok.my.id/piket-calendar/**. Ini aplikasi aktif, bukan mockup.
 
 ## Ringkasan verifikasi

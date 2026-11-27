@@ -31,7 +31,7 @@ p+p{margin-top:8px}
 .header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0 12px}
 .quiet{border-color:transparent;background:transparent;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;border-radius:6px;font-size:14px;font-weight:500;text-decoration:none;color:var(--muted)}
 .quiet:hover{background:var(--primary-soft);color:var(--primary)}
-.primary{background:var(--primary);color:#fff;border-color:var(--primary);font-weight:600;padding:12px 20px;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.primary{text-decoration:none;background:var(--primary);color:#fff;border-color:var(--primary);font-weight:600;padding:12px 20px;display:inline-flex;align-items:center;justify-content:center;gap:10px}
 .primary:hover{background:var(--primary-hover);border-color:var(--primary-hover)}
 .small{font-size:13px;line-height:20px}
 .muted{color:var(--muted)}
@@ -79,7 +79,10 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;stroke-linecap:r
 .detail-row p{margin-top:6px;font-size:15px}
 .detail-own{font-size:13px;color:var(--primary);margin-top:8px}
 .detail-empty{padding:16px 0;color:var(--muted);font-size:14px}
-.export-bar{display:flex;justify-content:flex-end;margin:20px 0 8px}
+.export-bar{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;margin:20px 0 8px}
+.export-bar a.primary{text-decoration:none;min-height:48px;font-size:14px}
+.export-fallback{font-size:12px}
+.subscription-help{margin-top:12px;font-size:13px}
 .secondary-tools{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 summary{cursor:pointer;padding:12px 0;min-height:44px;color:var(--muted);font-size:12px;font-weight:400}
 .tools-body,.recap-body{padding:8px 0 16px;font-size:13px;max-width:75ch}
@@ -141,6 +144,7 @@ dialog label{display:block;margin-top:16px;font-size:14px}
  .day-note{font-size:10px}
  .export-bar{position:sticky;bottom:0;z-index:3;background:var(--surface);padding:12px 0;margin:4px 0 0}
  .export-bar .primary{width:100%;font-size:14px;min-height:48px}
+ .export-fallback{align-self:center}
  .secondary-tools{gap:16px;grid-template-columns:1fr 1fr}
  .secondary-tools:has(details[open]){grid-template-columns:minmax(0,1fr)}
  #day-detail{padding:16px 0}
