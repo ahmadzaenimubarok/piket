@@ -1,0 +1,3 @@
+import {chromium,expect} from '@playwright/test';
+const browser=await chromium.launch({executablePath:'/home/ubuntu/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell',args:['--no-sandbox']});
+try{const page=await browser.newPage({viewport:{width:360,height:800}});await page.goto('http://localhost:4173');await expect(page.getByRole('heading',{name:'Piket Calendar',exact:true})).toBeVisible({timeout:5000});await page.getByRole('button',{name:'Ahmad',exact:true}).click();await page.getByRole('button',{name:'Tambahkan semua jadwal ke kalender',exact:true}).click();await expect(page.getByRole('dialog')).toContainText('25');console.log('UI smoke passed');}finally{await browser.close()}

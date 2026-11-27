@@ -1,0 +1,14 @@
+PASS default December latest month, all members, 31 day cells
+PASS each filter/calendar/agenda/export matches source
+PASS Semua prompts for member, never exports team
+PASS selected day includes context and keyboard focus survives render
+PASS URL explicit > saved member, month/year and Today/no mutation
+PASS invalid import leaves dataset intact; valid preview not applied until confirm
+PASS multi-month mass export ALL vs this month and persistence
+PASS clipboard fallback + local dataset warning, reset persists
+PASS axe desktop and export dialog WCAG AA
+PASS 360px, 390px Android emulation, 768px: no overflow, 44px controls, axe
+PASS loading status shown while CSV pending
+PASS fetch error and retry UI
+PASS storage unavailable remains usable; WIB date independent of browser timezone
+PASS no page errors
