@@ -1,5 +1,5 @@
 {
-  "base": "https://konten.ahmadzaenimubarok.my.id/piket-calendar/",
+  "base": "https://piket.ahmadzaenimubarok.my.id/",
   "outcomes": [
     "Primary action opens Google subscription URL without a download",
     "Four public feed URLs readable without login, exact counts and member isolation",

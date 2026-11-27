@@ -1,0 +1,1 @@
+PASS HTTPS root, HTTP redirect, legacy query redirects, four old/new feeds with stable UIDs, missing feed 404

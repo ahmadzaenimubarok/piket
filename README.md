@@ -1,7 +1,7 @@
 # Piket Calendar
 Website publik ringan untuk jadwal piket masak. Tanpa login, database, backend aplikasi, OAuth, tracking atau layanan berbayar. Dibangun dengan Vite + TypeScript + CSS, Papa Parse untuk CSV. Tidak mengubah pembagian jadwal sumber.
 
-**Aplikasi live:** https://konten.ahmadzaenimubarok.my.id/piket-calendar/
+**Aplikasi live:** https://piket.ahmadzaenimubarok.my.id/
 
 ## Menggunakan
 ### Google Calendar — tanpa unduh file
@@ -73,7 +73,7 @@ TEST_URL=https://example.com/piket-calendar/ npm run test:browser
 Build menghasilkan `dist/calendars/piket-ahmad.ics` dan feed setiap anggota lain dari **seluruh CSV publik**. Deploy folder calendars/ beserta semua output dist. Sajikan `.ics` dengan `Content-Type: text/calendar`, tanpa login atau redirect ke HTML fallback; file yang tidak ada harus 404. Google mengambil URL ini dari servernya, bukan browser pengguna. Caching/refresh Google tetap di luar kendali aplikasi. Contoh nginx tambahan di server block situs:
 
 ```nginx
-location ^~ /piket-calendar/calendars/ {
+location ^~ /calendars/ {
     types { text/calendar ics; }
     default_type text/calendar;
     add_header Cache-Control "no-cache";
@@ -99,13 +99,13 @@ server {
 ```
 Tambahkan HTTPS mengikuti hosting. File publik perlu readable oleh webserver: direktori 755, berkas 644. Lampiran unggahan kadang memiliki mode 600; `cp -a` dapat mempertahankannya dan menyebabkan CSV HTTP 403 meski halaman utama terbuka. Periksa URL CSV secara terpisah.
 
-Deployment di server ini menambah **folder baru saja** di `/var/www/konten.ahmadzaenimubarok.my.id/piket-calendar/` menggunakan situs nginx yang sudah ada; tidak mengganti aplikasi lain dan tidak membutuhkan perubahan konfigurasi nginx.
+Deployment produksi memakai subdomain khusus **piket.ahmadzaenimubarok.my.id**, root `/var/www/piket.ahmadzaenimubarok.my.id`, dan HTTPS Let's Encrypt. Konfigurasi nginx tercatat di `docs/nginx-live.conf`. Entri aplikasi lama diarahkan 301 dengan query anggota/bulan tetap utuh; feed ICS lama tetap disajikan demi kompatibilitas langganan.
 
 ```bash
 npm run build
-sudo mkdir -p /var/www/konten.ahmadzaenimubarok.my.id/piket-calendar
-sudo cp -a dist/. /var/www/konten.ahmadzaenimubarok.my.id/piket-calendar/
-sudo chmod -R a+rX /var/www/konten.ahmadzaenimubarok.my.id/piket-calendar
+sudo mkdir -p /var/www/piket.ahmadzaenimubarok.my.id
+sudo cp -a dist/. /var/www/piket.ahmadzaenimubarok.my.id/
+sudo chmod -R a+rX /var/www/piket.ahmadzaenimubarok.my.id
 ```
 Cek halaman, JS/CSS, CSV, template, lalu ulangi suite browser pada URL live. Static host lain (Cloudflare Pages, Netlify, Vercel): build command `npm run build`, output `dist`; tidak perlu fungsi server atau environment secret. GitHub Pages: deploy artifact dist menggunakan workflow Pages, bukan root repository.
 
