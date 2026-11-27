@@ -27,3 +27,15 @@ Spacing custom props `--space-1..8`: 4,8,12,16,20,24,32,48 px (adaptasi 4 px rhy
 
 ## States
 Hover: background primary-soft/peningkatan gelap CTA. Focus-visible: outline focus 3px + offset 3px. Selected: inset outline primary 2px dan aria-pressed; hari ini lingkaran angka + teks aksesibel. Disabled: opacity .55, cursor not-allowed, native disabled. Loading: role status, bukan skeleton berulang. Error: role alert + pesan tindakan dan retry. Empty: sebutkan bulan/nama, bedakan tidak ada data dengan libur Minggu. Dialog native menahan fokus, Esc menutup dan mengembalikan fokus. Reduced motion dihormati; tidak ada animasi dekoratif.
+
+## Revisi clean UI — nilai aktif menggantikan baseline di atas
+Atas feedback pengguna: kurangi penjelasan dan metadata yang selalu terlihat. Tetap memakai riset yang sama, tanpa riset fiktif baru.
+- Background/surface putih #ffffff; border dekoratif #e5e8e5; warna teks, fokus dan dua role tidak diubah.
+- Radius kontrol 6px; dialog 8px. Tidak ada kartu ringkasan atau panel samping permanen.
+- Main max 1008px termasuk gutter; kalender full width. Sel desktop minimum 92px tinggi, mobile 74px.
+- Judul aplikasi 18/26px; bulan desktop 24/32px, mobile 21/28px. Semua kontrol tetap target 44px.
+- Filter nama tab underline, bukan deretan kartu/pill. Calendar/agenda menjadi kontrol teks rendah bobot.
+- Rekap dan pengelolaan data closed disclosure. Detail hari baru muncul setelah memilih tanggal.
+- CTA singkat “Tambahkan ke kalender”, mempertahankan aria-label ekspor seluruh jadwal. Mobile CTA di bawah kalender dengan sticky bottom.
+- Instruksi lengkap impor/pengingat di disclosure modal. Peringatan singkat tetap terlihat; fungsi ICS tidak berubah.
+

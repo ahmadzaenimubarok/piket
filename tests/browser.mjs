@@ -14,7 +14,7 @@ async function check(name,fn){await fn();results.push({name,status:'pass'});cons
 async function ready(page,query=''){await page.goto(base+query);await expect(page.locator('#month-title')).not.toBeEmpty();}
 const context=await browser.newContext({viewport:{width:1360,height:960}});const page=await context.newPage();page.on('pageerror',e=>pageErrors.push(String(e)));
 try{
- await check('default December latest month, all members, 31 day cells',async()=>{await ready(page);await expect(page.locator('#month-title')).toHaveText('Desember 2026');await expect(page.locator('#month-note')).toContainText('bulan terbaru');await expect(page.locator('[data-member=""]')).toHaveAttribute('aria-pressed','true');await expect(page.locator('.day')).toHaveCount(31);await expect(page.locator('#counts')).toContainText('81 tugas');});
+ await check('default December latest month, all members, 31 day cells',async()=>{await ready(page);await expect(page.locator('#month-title')).toHaveText('Desember 2026');await expect(page.locator('#month-note')).toContainText('Bulan terbaru');await expect(page.locator('[data-member=""]')).toHaveAttribute('aria-pressed','true');await expect(page.locator('.day')).toHaveCount(31);await expect(page.locator('#counts')).toContainText('81 tugas');});
  await check('each filter/calendar/agenda/export matches source',async()=>{
   for(const [member,n,rice,side] of [['Ahmad',25,7,18],['Natan',25,7,18],['Arfan',25,7,18],['Kezia',6,6,0]]){
    await page.getByRole('button',{name:member,exact:true}).click();
@@ -35,7 +35,7 @@ try{
  await check('selected day includes context and keyboard focus survives render',async()=>{await page.getByRole('button',{name:'Ahmad',exact:true}).click();await page.locator('[data-date="2026-12-04"]').focus();await page.keyboard.press('Enter');await expect(page.locator('#day-detail')).toContainText('Kezia');await expect(page.locator('#day-detail')).toContainText('Ahmad bebas');await expect(page.locator('[data-date="2026-12-04"]')).toBeFocused();});
  await check('URL explicit > saved member, month/year and Today/no mutation',async()=>{await ready(page,'?member=kezia&month=2026-12');await expect(page.locator('[data-member="Kezia"]')).toHaveAttribute('aria-pressed','true');await page.locator('#next-month').click();await expect(page.locator('#month-title')).toHaveText('Januari 2027');await expect(page.locator('#month-empty')).toBeVisible();await page.locator('#prev').click();await expect(page.locator('#month-title')).toHaveText('Desember 2026');await page.locator('#today').click();await expect(page.locator('#month-title')).toHaveText('November 2026');await expect(page.locator('.today')).toHaveCount(1);await expect(page.locator('#reset')).toBeHidden();await ready(page,'?member=semua&month=2026-12');await expect(page.locator('[data-member=""]')).toHaveAttribute('aria-pressed','true');});
  await check('invalid import leaves dataset intact; valid preview not applied until confirm',async()=>{
-  await page.locator('summary').click();
+  await page.locator('.data-tools > summary').click();
   await page.locator('#csv-file').setInputFiles({name:'bad.csv',mimeType:'text/csv',buffer:Buffer.from(csv.replace('2026-12-01,Ahmad','2026-02-30,Ahmad'))});
   await expect(page.locator('#import-preview')).toContainText('Dataset lama tetap');await expect(page.locator('#counts')).toContainText('81 tugas');
   const extra=csv.trim().split('\n').slice(1,4).map(s=>s.replaceAll('2026-12-01','2027-01-01')).join('\n');
@@ -52,7 +52,7 @@ try{
  });
  await check('clipboard fallback + local dataset warning, reset persists',async()=>{
   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined,configurable:true}));await page.locator('#share').click();await expect(page.locator('#share-dialog')).toBeVisible();await expect(page.locator('#share-context')).toContainText('penerima melihat dataset publik');const link=await page.locator('#share-url').inputValue();assert.ok(link.includes('member=ahmad')&&link.includes('month=2026-12'));await page.keyboard.press('Escape');
-  await page.locator('summary').click();await page.locator('#reset').click();await expect(page.locator('#reset')).toBeHidden();await page.reload();await expect(page.locator('#month-note')).not.toContainText('Preview lokal');
+  await page.locator('.data-tools > summary').click();await page.locator('#reset').click();await expect(page.locator('#reset')).toBeHidden();await page.reload();await expect(page.locator('#month-note')).not.toContainText('Preview lokal');
  });
  await check('axe desktop and export dialog WCAG AA',async()=>{
   await ready(page,'?member=ahmad&month=2026-12');

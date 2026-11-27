@@ -1,0 +1,2 @@
+PASS clean hierarchy 360
+PASS clean hierarchy 1360

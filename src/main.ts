@@ -12,25 +12,26 @@ let rows:Assignment[]=[],publicRows:Assignment[]=[];
 let member='',month='',selected='',view:'calendar'|'agenda'='calendar',override=false,today=jakartaToday(),initialFallback=false;
 let draft:{csv:string;rows:Assignment[]}|null=null;
 let importGeneration=0;
+let detailOpen=false;
 // Static scaffold only. CSV and query values are always rendered via textContent / DOM attributes.
 app.innerHTML=`<p id="loading" class="load-error" role="status">Memuat jadwal piket…</p><a class="skip" href="#schedule">Langsung ke jadwal</a>
 <div class="page">
-<header class="header"><h1>Piket Calendar</h1><button type="button" id="share" class="quiet">Bagikan link</button></header>
+<header class="header"><h1>Piket Calendar</h1><button type="button" id="share" class="quiet" aria-label="Bagikan link">Bagikan</button></header>
 <main>
-<p class="intro">Jadwal masak bersama. Pilih nama, simpan semua giliranmu.</p>
 <p id="notice" class="notice" role="status" hidden></p>
-<div class="today-strip" id="today-status"></div>
-<section class="filter-section" aria-label="Filter anggota"><p class="field-label">Lihat jadwal</p><div id="members" class="member-options" role="group" aria-label="Anggota"></div></section>
-<div class="export-bar"><div><p id="scope" class="scope"></p><p id="counts" class="muted small"></p><p id="next" class="small next"></p></div><button type="button" class="primary" id="export">Tambahkan semua jadwal ke kalender</button></div>
+<section class="filter-section" aria-label="Filter anggota"><div id="members" class="member-options" role="group" aria-label="Anggota"></div></section>
 <section id="schedule" tabindex="-1" aria-label="Jadwal piket">
-<div class="calendar-toolbar"><div class="month-heading"><h2 id="month-title"></h2><div class="navigation"><button id="prev" type="button" aria-label="Bulan sebelumnya" class="icon-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><button id="next-month" type="button" aria-label="Bulan berikutnya" class="icon-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button><button id="today" type="button" class="quiet">Hari ini</button></div></div><div class="view-switch" role="group" aria-label="Tampilan jadwal"><button id="calendar-view" type="button" aria-pressed="true">Kalender</button><button id="agenda-view" type="button" aria-pressed="false">Agenda</button></div></div>
-<p id="month-note" class="small muted"></p>
-<div class="schedule-layout"><div><div id="calendar"></div><p id="month-empty" class="empty" hidden>Belum ada data untuk bulan ini. Hari tanpa data bukan berarti libur.</p><p class="legend"><span class="task rice">Nasi</span><span class="task side">Lauk</span><span>Minggu libur · Waktu WIB</span></p></div><aside id="day-detail" aria-label="Detail hari" tabindex="-1"></aside></div>
+<div class="calendar-toolbar"><h2 id="month-title"></h2><div class="navigation"><button id="prev" type="button" aria-label="Bulan sebelumnya" class="icon-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><button id="next-month" type="button" aria-label="Bulan berikutnya" class="icon-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button><button id="today" type="button" class="quiet">Hari ini</button></div></div>
+<div class="view-row"><div class="view-switch" role="group" aria-label="Tampilan jadwal"><button id="calendar-view" type="button" aria-pressed="true">Kalender</button><button id="agenda-view" type="button" aria-pressed="false">Agenda</button></div><p id="month-note" class="small muted"></p></div>
+<div class="today-strip" id="today-status"></div>
+<div class="schedule-layout"><div><div id="calendar"></div><p id="month-empty" class="empty" hidden>Belum ada jadwal bulan ini.</p></div><aside id="day-detail" aria-label="Detail hari" tabindex="-1" hidden></aside></div>
 </section>
-<details class="data-tools"><summary>Data jadwal & impor CSV</summary><div class="tools-body"><p>Impor hanya berlaku di browser ini, bukan untuk anggota lain. Untuk menerbitkan perubahan, pengelola mengganti CSV publik lalu redeploy.</p><div class="tools-actions"><label class="file-label" for="csv-file">Import CSV</label><input id="csv-file" type="file" accept=".csv,text/csv"><a class="quiet" href="./data/template-jadwal.csv" download>Unduh template CSV</a><button type="button" class="quiet" id="reset" hidden>Reset ke jadwal publik</button></div><p class="small muted">UTF-8, maksimal 2 MB. Nomor baris mengacu ke record CSV (header = 1), termasuk jika ada teks berkutip multi-baris.</p><div id="import-preview" aria-live="polite"></div></div></details>
-</main><footer>Jadwal publik · Tanpa akun · Tidak ada pengingat yang dikirim aplikasi.</footer></div>
-<dialog id="export-dialog" aria-labelledby="export-title"><div class="dialog-top"><h2 id="export-title">Simpan jadwal ke kalender</h2><button type="button" id="close-export" class="icon-button" aria-label="Tutup ekspor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="export-content"></div></dialog>
-<dialog id="share-dialog" aria-labelledby="share-title"><div class="dialog-top"><h2 id="share-title">Salin link jadwal</h2><button type="button" id="close-share" class="quiet">Tutup</button></div><p id="share-context"></p><label for="share-url">Pilih dan salin link ini:</label><input id="share-url" type="text" readonly><p class="small muted">Link menyertakan anggota dan bulan, bukan data impor lokal.</p></dialog>`;
+<div class="export-bar"><button type="button" class="primary" id="export" aria-label="Tambahkan semua jadwal ke kalender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v4m10-4v4M4 10h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1m7 7v5m-2.5-2.5h5"/></svg>Tambahkan ke kalender</button></div>
+<div class="secondary-tools"><details class="recap"><summary>Rekap jadwal</summary><div class="recap-body"><p id="scope" class="scope"></p><p id="counts" class="muted small"></p><p id="next" class="small next"></p><p class="small muted">Minggu libur. Waktu mengikuti WIB.</p></div></details>
+<details class="data-tools"><summary>Kelola data</summary><div class="tools-body"><p>Impor hanya berlaku di browser ini. Untuk memperbarui jadwal publik, ganti CSV di hosting.</p><div class="tools-actions"><label class="file-label" for="csv-file">Import CSV</label><input id="csv-file" type="file" accept=".csv,text/csv"><a class="quiet" href="./data/template-jadwal.csv" download>Unduh template CSV</a><button type="button" class="quiet" id="reset" hidden>Reset ke jadwal publik</button></div><p class="small muted">UTF-8, maksimal 2 MB. Nomor baris mengacu ke record CSV, header = 1.</p><div id="import-preview" aria-live="polite"></div></div></details></div>
+</main></div>
+<dialog id="export-dialog" aria-labelledby="export-title"><div class="dialog-top"><h2 id="export-title">Tambahkan ke kalender</h2><button type="button" id="close-export" class="icon-button" aria-label="Tutup ekspor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="export-content"></div></dialog>
+<dialog id="share-dialog" aria-labelledby="share-title"><div class="dialog-top"><h2 id="share-title">Salin link jadwal</h2><button type="button" id="close-share" class="quiet">Tutup</button></div><p id="share-context"></p><label for="share-url">Link jadwal</label><input id="share-url" type="text" readonly></dialog>`;
 const $=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const dialog=$<HTMLDialogElement>('export-dialog');
 function notice(text:string){$('notice').textContent=text;$('notice').hidden=!text;}
@@ -40,12 +41,12 @@ function buildMembers(){
  $('members').replaceChildren();
  for(const value of ['',...members(rows)]){const b=button(value||'Semua',()=>changeMember(value));b.dataset.member=value;$('members').append(b);}
 }
-function setMonth(value:string){month=value;selected=month===today.slice(0,7)?today:month+'-01';initialFallback=false;updateURL();render();}
-function chooseDate(date:string){selected=date;renderSchedule();renderDetail();$('calendar').querySelector<HTMLButtonElement>(`[data-date="${date}"]`)?.focus({preventScroll:true});}
+function setMonth(value:string){detailOpen=false;month=value;selected=month===today.slice(0,7)?today:month+'-01';initialFallback=false;updateURL();render();}
+function chooseDate(date:string){detailOpen=true;selected=date;renderSchedule();renderDetail();$('calendar').querySelector<HTMLButtonElement>(`[data-date="${date}"]`)?.focus({preventScroll:true});}
 function renderDetail(){
- const host=$('day-detail');host.replaceChildren();
+ const host=$('day-detail');host.hidden=!detailOpen;host.replaceChildren();
  host.append(el('h3',formatDate(selected,{weekday:'long',day:'numeric',month:'long'})));
- host.append(el('p',`Detail hari${member?' · konteks tim untuk '+member:''}`,'small muted'));
+ const close=button('Tutup',()=>{detailOpen=false;host.hidden=true;$('calendar').querySelector<HTMLButtonElement>(`[data-date="${selected}"]`)?.focus({preventScroll:true});},'quiet close-detail');host.append(close);
  const day=rows.filter(r=>r.date===selected);
  if(!day.length){host.append(el('p',weekday(selected)===0?'Minggu libur. Tidak ada tugas masak.':'Belum ada data untuk tanggal ini. Jangan diasumsikan sebagai hari libur.','detail-empty'));return;}
  for(const task of ['masak_nasi','masak_lauk'] as const){
@@ -55,11 +56,11 @@ function renderDetail(){
  }
  const free=TEAM.filter(m=>!day.some(r=>r.member===m));
  if(free.length)host.append(el('p',`Bebas piket: ${free.join(', ')}.`,'small muted'));
- if(member){const own=day.find(r=>r.member===member);host.append(el('p',own?`Giliran ${member}: ${TASK_LABEL[own.task].toLowerCase()}.`:`${member} bebas piket hari ini.`,'detail-own'));}
+ if(member&&!day.some(r=>r.member===member))host.append(el('p',`${member} bebas piket hari ini.`,'detail-own'));
 }
 function renderSchedule(){
- if(view==='calendar')renderCalendar($('calendar'),rows,month,member,today,selected,chooseDate);
- else renderAgenda($('calendar'),rows,month,member,date=>{selected=date;renderDetail();$('day-detail').focus();});
+ if(view==='calendar')renderCalendar($('calendar'),rows,month,member,today,detailOpen?selected:'',chooseDate);
+ else renderAgenda($('calendar'),rows,month,member,date=>{detailOpen=true;selected=date;renderDetail();$('day-detail').focus();});
  $('calendar-view').setAttribute('aria-pressed',String(view==='calendar'));
  $('agenda-view').setAttribute('aria-pressed',String(view==='agenda'));
  $('month-empty').hidden=select(rows,'',month).length>0||view==='agenda';
@@ -67,13 +68,14 @@ function renderSchedule(){
 function render(){
  for(const b of $('members').querySelectorAll<HTMLButtonElement>('button'))b.setAttribute('aria-pressed',String(b.dataset.member===member));
  $('month-title').textContent=monthLabel(month);
- $('month-note').textContent=initialFallback?'Bulan saat ini belum tersedia. Menampilkan bulan terbaru dalam dataset.':override?'Preview lokal aktif. Penerima link tetap melihat jadwal publik.':'';
+ $('month-note').textContent=override?'Preview lokal':initialFallback?'Bulan terbaru tersedia':'';
  const s=summary(rows,member,month);
  $('scope').textContent=member?`Jadwal ${member}`:'Jadwal seluruh anggota';
  $('counts').textContent=`${monthLabel(month)} · ${s.rice} nasi · ${s.side} lauk · ${s.total} tugas${member?` · ${s.free} hari bebas piket`:''}`;
  const duty=nextDuty(rows,member,today);
  $('next').textContent=duty?`Piket berikutnya: ${formatDate(duty.date,{weekday:'short',day:'numeric',month:'short'})}${member?' · '+TASK_LABEL[duty.task].toLowerCase():''}.`:'Belum ada jadwal berikutnya dalam dataset.';
  const current=rows.filter(r=>r.date===today);
+ $('today-status').hidden=!current.length;
  $('today-status').replaceChildren(el('strong','Hari ini'),el('span',formatDate(today,{weekday:'long',day:'numeric',month:'long'})),el('span',current.length?current.map(r=>`${r.task==='masak_nasi'?'Nasi':'Lauk'}: ${r.member}`).join(' · '):weekday(today)===0?'Minggu libur':'Belum ada data','today-assignees'));
  $('reset').hidden=!override;
  $<HTMLButtonElement>('prev').disabled=month==='1900-01';
@@ -95,13 +97,14 @@ function renderExport(){
  const all=select(rows,member);const local=select(rows,member,month);
  const multi=months(rows).length>1;
  host.append(el('p',`${member} · ${all.length} tugas · ${all.length?formatDate(all[0].date)+' – '+formatDate(all.at(-1)!.date):'Tidak ada tugas'}`,'export-summary'));
- host.append(el('p','Seluruh jadwal dalam dataset aktif, bukan hanya bulan yang sedang dibuka. Semua event berlangsung sepanjang hari.','small muted'));
+ host.append(el('p','Satu file, seluruh jadwal. Event sepanjang hari.','small muted'));
  if(override)host.append(el('p','File memakai dataset impor lokal di browser ini.','notice'));
  const done=el('p','','small');done.id='download-status';done.setAttribute('role','status');
  function trigger(scope?:string){try{const result=exportICS(rows,member,scope);download(result.content,result.filename,'text/calendar;charset=utf-8');done.textContent=`File ${result.filename} disiapkan (${result.count} event). Jadwal belum otomatis tersimpan: impor file tersebut ke kalender tujuan.`;}catch(e){done.textContent=String(e)}}
  const primary=button('Unduh ICS · '+all.length+' tugas',()=>trigger(),'primary full');primary.id='download-ics';primary.disabled=!all.length;host.append(primary);
  if(multi){const secondary=button(`Bulan ini saja · ${monthLabel(month)} · ${local.length} tugas`,()=>trigger(month),'quiet full');secondary.disabled=!local.length;host.append(secondary);}
  host.append(done);
+ const guide=el('details',undefined,'calendar-guide');guide.append(el('summary','Cara impor & pengingat'));
  const help=el('div',undefined,'import-help');
  help.append(el('h3','Setelah file diunduh'));
  const list=el('ol');
@@ -110,7 +113,7 @@ function renderExport(){
  const source=el('a','Panduan resmi impor Google Calendar');source.href='https://support.google.com/calendar/answer/37118';source.target='_blank';source.rel='noopener noreferrer';help.append(source);
  help.append(el('h3','Cek pengingat di kalender tujuan'));
  help.append(el('p','Konteks jadwal Asia/Jakarta (WIB). All-day mengikuti zona waktu kalender penerima. File menyertakan alarm -6 jam dari awal hari untuk target H-1 pukul 18.00, tetapi provider dapat mengabaikannya. Atur/cek reminder all-day H-1 18.00 pada kalender tujuan. Aplikasi ini tidak mengirim pengingat.'));
- host.append(help);
+ guide.append(help);host.append(el('p','Impor ke kalender setelah diunduh. Cek pengingat H-1 pukul 18.00; dukungan alarm berbeda tiap aplikasi.','small muted export-hint'),guide);
 }
 async function share(){
  updateURL();const link=location.href;
@@ -147,7 +150,7 @@ $('close-share').addEventListener('click',()=>$<HTMLDialogElement>('share-dialog
 $('share').addEventListener('click',share);
 $('prev').addEventListener('click',()=>setMonth(shiftMonth(month,-1)));
 $('next-month').addEventListener('click',()=>setMonth(shiftMonth(month,1)));
-$('today').addEventListener('click',()=>{today=jakartaToday();setMonth(today.slice(0,7));selected=today;render();notice('Menampilkan hari ini dalam WIB. Dataset tidak diubah.');});
+$('today').addEventListener('click',()=>{today=jakartaToday();setMonth(today.slice(0,7));selected=today;detailOpen=true;render();});
 $('calendar-view').addEventListener('click',()=>{view='calendar';renderSchedule()});$('agenda-view').addEventListener('click',()=>{view='agenda';renderSchedule()});
 $('csv-file').addEventListener('change',previewFile);
 $('reset').addEventListener('click',()=>{
