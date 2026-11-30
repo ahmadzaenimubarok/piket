@@ -11,7 +11,7 @@ try{
  // Intercept only proves outbound navigation, not an authenticated subscription.
  await ctx.route('https://calendar.google.com/**',r=>r.fulfill({contentType:'text/plain',body:'Navigation intercepted for QA. This is not a real subscription.'}));
  const opened=ctx.waitForEvent('page');await p.locator('#google-shortcut').click();const popup=await opened;await popup.waitForLoadState();assert.equal(new URL(popup.url()).hostname,'calendar.google.com');await popup.close();outcomes.push('Primary action opens Google subscription URL without a download');
- for(const [name,count] of [['ahmad',30],['natan',30],['arfan',30],['kezia',11],['cahyo',6],['dinda',5]]){
+ for(const [name,count] of [['ahmad',31],['natan',31],['arfan',31],['kezia',6],['cahyo',7],['dinda',6]]){
   const response=await ctx.request.get(new URL(`calendars/piket-${name}.ics`,base).href);assert.equal(response.status(),200);assert.ok(response.headers()['content-type'].startsWith('text/calendar'));
   const events=new ICAL.Component(ICAL.parse(await response.text())).getAllSubcomponents('vevent');assert.equal(events.length,count);for(const e of events)assert.ok(String(e.getFirstPropertyValue('description')).toLowerCase().includes('anggota: '+name));
  }outcomes.push('Six public feed URLs readable without login, exact counts and member isolation');

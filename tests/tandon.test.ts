@@ -11,12 +11,13 @@ it('accepts daily tandon including Sundays and a second task alongside cooking',
 it('rejects two tandon keepers or the same member/task twice',()=>{
  for(const extra of ['b,2026-12-06,Dinda,cek_tandon','b,2026-12-06,Cahyo,cek_tandon'])expect(parseSchedule(header+'a,2026-12-06,Cahyo,cek_tandon\n'+extra).errors.length).toBeGreaterThan(0);
 });
-it('publishes the agreed six-person rotation without changing any old cooking event UID',()=>{
+it('publishes the agreed five-person rotation without changing any old cooking event UID',()=>{
  const csv=readFileSync('public/data/jadwal-piket-desember-2026.csv','utf8');
  const parsed=parseSchedule(csv);expect(parsed.errors).toEqual([]);
  const tank=parsed.rows.filter(r=>r.task==='cek_tandon');expect(tank).toHaveLength(31);
- const order=['Cahyo','Dinda','Ahmad','Natan','Arfan','Kezia'];
- for(let i=0;i<31;i++)expect(tank.find(r=>r.date===`2026-12-${String(i+1).padStart(2,'0')}`)?.member).toBe(order[i%6]);
+ const order=['Cahyo','Dinda','Ahmad','Natan','Arfan'];
+ expect(tank.some(r=>r.member==='Kezia')).toBe(false);
+ for(let i=0;i<31;i++)expect(tank.find(r=>r.date===`2026-12-${String(i+1).padStart(2,'0')}`)?.member).toBe(order[i%5]);
  const old=parseSchedule(execFileSync('git',['show','e543793:public/data/jadwal-piket-desember-2026.csv'],{encoding:'utf8'})).rows;
  expect(parsed.rows.filter(r=>r.task!=='cek_tandon')).toEqual(old);
  for(const member of ['Ahmad','Natan','Arfan','Kezia']){

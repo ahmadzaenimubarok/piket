@@ -1,5 +1,12 @@
 # Cek tandon — Desember 2026
 
+## Koreksi aktif: Kezia tidak ikut cek tandon
+Atas koreksi pengguna, rotasi aktif adalah Cahyo → Dinda → Ahmad → Natan → Arfan (lima orang). Jadwal masak Kezia tetap utuh, tanpa cek tandon. Cahyo mendapat 7 giliran (1, 6, 11, 16, 21, 26, 31); Dinda 2, 7, 12, 17, 22, 27; Ahmad 3, 8, 13, 18, 23, 28; Natan 4, 9, 14, 19, 24, 29; Arfan 5, 10, 15, 20, 25, 30. Kelanjutan 1 Januari tetap Dinda (belum dipublikasikan).
+
+Feed aktif: Ahmad/Natan/Arfan masing-masing 31 event, Kezia 6 (hanya masak), Cahyo 7, Dinda 6. Penugasan tandon lama yang berubah petugas dihapus dari snapshot feed dan diganti sesuai tanggal/petugas; UID masak dan UID tugas yang tetap sama tidak berubah. Google menyesuaikan langganan setelah refresh; jangan impor ulang. 45 unit tests dan build lulus. Browser diuji kembali untuk Kezia tanpa tandon dan Cahyo pada Minggu tanggal 6.
+
+Bagian di bawah adalah catatan implementasi awal sebelum koreksi, bukan jadwal aktif.
+
 ## Perubahan dan alasan
 - Anggota baru Cahyo dan Dinda ikut tugas cek tandon; 81 penugasan masak sebelumnya tidak berubah.
 - Tambah 31 penugasan cek tandon pada 1–31 Desember 2026, termasuk Minggu. Rotasi: Cahyo → Dinda → Ahmad → Natan → Arfan → Kezia, berulang setiap enam hari. Cahyo enam giliran; lainnya lima. Kelanjutan berikutnya adalah Dinda pada 1 Januari, tetapi belum ada jadwal Januari yang dipublikasikan.

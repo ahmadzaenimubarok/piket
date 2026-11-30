@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {parseSchedule,type Assignment} from '../src/data';
 import {exportICS,escapeICS,foldLine} from '../src/ics';
 const rows=parseSchedule(readFileSync('public/data/jadwal-piket-desember-2026.csv','utf8')).rows;
-it.each([['Ahmad',30],['Natan',30],['Arfan',30],['Kezia',11],['Cahyo',6],['Dinda',5]])('ekspor %s satu ICS lengkap (%i event), UID stabil dan alarm jujur',(member,count)=>{
+it.each([['Ahmad',31],['Natan',31],['Arfan',31],['Kezia',6],['Cahyo',7],['Dinda',6]])('ekspor %s satu ICS lengkap (%i event), UID stabil dan alarm jujur',(member,count)=>{
  const result=exportICS(rows,member as string,undefined,new Date('2026-11-27T01:00:00Z'));
  const text=result.content;
  expect(text.match(/BEGIN:VEVENT/g)).toHaveLength(count as number);
@@ -24,8 +24,8 @@ it.each([['Ahmad',30],['Natan',30],['Arfan',30],['Kezia',11],['Cahyo',6],['Dinda
 it('tidak mengekspor semua tim dan mendukung seluruh rentang lintas bulan',()=>{
  expect(()=>exportICS(rows,'')).toThrow();
  const extra:Assignment[] = rows.filter(r=>r.task!=='cek_tandon').slice(0,3).map(r=>({...r,date:'2027-01-01',assignment_id:r.assignment_id+'-jan'}));
- expect(exportICS([...rows,...extra],'Ahmad').content.match(/BEGIN:VEVENT/g)).toHaveLength(31);
- expect(exportICS([...rows,...extra],'Ahmad','2026-12').content.match(/BEGIN:VEVENT/g)).toHaveLength(30);
+ expect(exportICS([...rows,...extra],'Ahmad').content.match(/BEGIN:VEVENT/g)).toHaveLength(32);
+ expect(exportICS([...rows,...extra],'Ahmad','2026-12').content.match(/BEGIN:VEVENT/g)).toHaveLength(31);
  expect(()=>exportICS(rows,'Kezia','2027-01')).toThrow();
 });
 it('escaping dan folding UTF-8 tidak merusak multibyte',()=>{
