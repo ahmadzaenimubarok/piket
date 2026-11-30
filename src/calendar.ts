@@ -11,15 +11,15 @@ export function renderCalendar(host:HTMLElement,rows:Assignment[],month:string,m
   const cell=button('',()=>onSelect(date),'day');cell.dataset.date=date;
   cell.classList.toggle('selected',date===selected);cell.classList.toggle('sunday',sunday);cell.classList.toggle('today',date===today);
   cell.setAttribute('aria-pressed',String(date===selected));
-  const context=sunday?'Libur':!assignments.length?'Belum ada data':!filtered.length?'Bebas piket':filtered.map(r=>`${TASK_LABEL[r.task]}: ${r.member}`).join(', ');
+  const context=!assignments.length?(sunday?'Libur masak':'Belum ada data'):!filtered.length?'Bebas piket':filtered.map(r=>`${TASK_LABEL[r.task]}: ${r.member}`).join(', ');
   cell.setAttribute('aria-label',`${formatDate(date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${date===today?', hari ini':''}. ${context}`);
   const number=el('span',String(Number(date.slice(-2))),'day-number');cell.append(number);
-  if(sunday)cell.append(el('span','Libur','day-note'));
+  if(sunday&&!assignments.length)cell.append(el('span','Libur','day-note'));
   else if(!assignments.length)cell.append(el('span','—','day-note'));
   else if(!filtered.length)cell.append(el('span','Bebas','day-note'));
-  else for(const [task,label] of [['masak_nasi','Nasi'],['masak_lauk','Lauk']] as const){
+  else for(const [task,label] of [['masak_nasi','Nasi'],['masak_lauk','Lauk'],['cek_tandon','Tandon']] as const){
    const tasks=filtered.filter(r=>r.task===task);if(!tasks.length)continue;
-   const badge=el('span',undefined,`task ${task==='masak_nasi'?'rice':'side'}`);
+   const badge=el('span',undefined,`task ${task==='masak_nasi'?'rice':task==='cek_tandon'?'tank':'side'}`);
    badge.append(el('span',label,'task-kind'),el('span',tasks.map(r=>r.member).join(', '),'task-names'));
    cell.append(badge);
   }
@@ -36,7 +36,7 @@ export function renderAgenda(host:HTMLElement,rows:Assignment[],month:string,mem
   const li=el('li');const b=button('',()=>onSelect(date),'agenda-day');
   b.append(el('span',formatDate(date,{weekday:'short',day:'numeric',month:'short'}),'agenda-date'));
   const tasks=el('span',undefined,'agenda-tasks');
-  for(const row of chosen.filter(r=>r.date===date))tasks.append(el('span',`${TASK_LABEL[row.task]} · ${row.member}`,`task ${row.task==='masak_nasi'?'rice':'side'}`));
+  for(const row of chosen.filter(r=>r.date===date))tasks.append(el('span',`${TASK_LABEL[row.task]} · ${row.member}`,`task ${row.task==='masak_nasi'?'rice':row.task==='cek_tandon'?'tank':'side'}`));
   b.append(tasks);li.append(b);list.append(li);
  }
  host.append(list);

@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {parseSchedule} from '../src/data';
 import {exportICS} from '../src/ics';
 const rows=parseSchedule(readFileSync('public/data/jadwal-piket-desember-2026.csv','utf8')).rows;
-it.each([['Ahmad',25],['Natan',25],['Arfan',25],['Kezia',6]])('parser iCalendar independen membaca %s tanpa error',(name,count)=>{
+it.each([['Ahmad',30],['Natan',30],['Arfan',30],['Kezia',11],['Cahyo',6],['Dinda',5]])('parser iCalendar independen membaca %s tanpa error',(name,count)=>{
  const calendar=new ICAL.Component(ICAL.parse(exportICS(rows,name as string).content));
  const events=calendar.getAllSubcomponents('vevent');expect(events).toHaveLength(count as number);
  for(const component of events){

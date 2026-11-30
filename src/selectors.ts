@@ -5,7 +5,7 @@ export const select=(rows:Assignment[],member='',month='')=>rows.filter(r=>(!mem
 export function summary(rows:Assignment[],member:string,month:string){
  const all=select(rows,'',month); const filtered=select(rows,member,month);
  const active=new Set(all.map(r=>r.date)).size;
- return {rice:filtered.filter(r=>r.task==='masak_nasi').length,side:filtered.filter(r=>r.task==='masak_lauk').length,total:filtered.length,free:member?active-new Set(filtered.map(r=>r.date)).size:0,active};
+ return {rice:filtered.filter(r=>r.task==='masak_nasi').length,side:filtered.filter(r=>r.task==='masak_lauk').length,tank:filtered.filter(r=>r.task==='cek_tandon').length,total:filtered.length,free:member?active-new Set(filtered.map(r=>r.date)).size:0,active};
 }
 export const nextDuty=(rows:Assignment[],member:string,today:string)=>select(rows,member).filter(r=>r.date>=today).sort((a,b)=>a.date.localeCompare(b.date))[0];
 export function jakartaToday(now=new Date()):string {

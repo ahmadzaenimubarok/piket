@@ -4,11 +4,11 @@ import {parseSchedule} from '../src/data';
 import {members,months,select,summary,nextDuty,jakartaToday,shiftMonth,monthDays,initialState} from '../src/selectors';
 const rows=parseSchedule(readFileSync('public/data/jadwal-piket-desember-2026.csv','utf8')).rows;
 it('filter, rekap, tanggal dan URL memakai tanggal tanpa pergeseran timezone',()=>{
- expect(members(rows)).toEqual(['Ahmad','Arfan','Kezia','Natan']);
+ expect(members(rows)).toEqual(['Ahmad','Arfan','Cahyo','Dinda','Kezia','Natan']);
  expect(months(rows)).toEqual(['2026-12']);
- expect(select(rows,'Ahmad','2026-12')).toHaveLength(25);
- expect(summary(rows,'Ahmad','2026-12')).toEqual({rice:7,side:18,total:25,free:2,active:27});
- expect(summary(rows,'Kezia','2026-12')).toEqual({rice:6,side:0,total:6,free:21,active:27});
+ expect(select(rows,'Ahmad','2026-12')).toHaveLength(30);
+ expect(summary(rows,'Ahmad','2026-12')).toEqual({rice:7,side:18,tank:5,total:30,free:5,active:31});
+ expect(summary(rows,'Kezia','2026-12')).toEqual({rice:6,side:0,tank:5,total:11,free:21,active:31});
  expect(nextDuty(rows,'Ahmad','2026-12-04')?.date).toBe('2026-12-05');
  expect(jakartaToday(new Date('2026-11-30T17:01:00Z'))).toBe('2026-12-01');
  expect(shiftMonth('2026-12',1)).toBe('2027-01');

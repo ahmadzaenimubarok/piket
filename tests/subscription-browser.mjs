@@ -11,10 +11,10 @@ try{
  // Intercept only proves outbound navigation, not an authenticated subscription.
  await ctx.route('https://calendar.google.com/**',r=>r.fulfill({contentType:'text/plain',body:'Navigation intercepted for QA. This is not a real subscription.'}));
  const opened=ctx.waitForEvent('page');await p.locator('#google-shortcut').click();const popup=await opened;await popup.waitForLoadState();assert.equal(new URL(popup.url()).hostname,'calendar.google.com');await popup.close();outcomes.push('Primary action opens Google subscription URL without a download');
- for(const [name,count] of [['ahmad',25],['natan',25],['arfan',25],['kezia',6]]){
+ for(const [name,count] of [['ahmad',30],['natan',30],['arfan',30],['kezia',11],['cahyo',6],['dinda',5]]){
   const response=await ctx.request.get(new URL(`calendars/piket-${name}.ics`,base).href);assert.equal(response.status(),200);assert.ok(response.headers()['content-type'].startsWith('text/calendar'));
   const events=new ICAL.Component(ICAL.parse(await response.text())).getAllSubcomponents('vevent');assert.equal(events.length,count);for(const e of events)assert.ok(String(e.getFirstPropertyValue('description')).toLowerCase().includes('anggota: '+name));
- }outcomes.push('Four public feed URLs readable without login, exact counts and member isolation');
+ }outcomes.push('Six public feed URLs readable without login, exact counts and member isolation');
  await p.goto(base+'?member=semua&month=2026-12');await p.locator('#google-shortcut').click();await expect(p.locator('#export-member')).toBeVisible();await p.locator('#export-member').selectOption('Kezia');await expect(p.locator('#google-calendar')).toHaveAttribute('href',/piket-kezia/);await p.keyboard.press('Escape');outcomes.push('All requires a member, no team subscription');
  await p.locator('.data-tools > summary').click();await p.locator('#csv-file').setInputFiles({name:'local.csv',mimeType:'text/csv',buffer:await fs.readFile('public/data/jadwal-piket-desember-2026.csv')});await p.getByRole('button',{name:'Terapkan dataset lokal'}).click();await p.locator('#google-shortcut').click();await expect(p.locator('#google-calendar')).toHaveCount(0);await expect(p.locator('#export-content')).toContainText('lokal');await expect(p.locator('#download-ics')).toBeVisible();outcomes.push('Local override never silently links to public subscription');
  console.log(outcomes.map(v=>'PASS '+v).join('\n'));

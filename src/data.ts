@@ -1,9 +1,9 @@
 import Papa from 'papaparse';
-export type Task = 'masak_nasi' | 'masak_lauk';
+export type Task = 'masak_nasi' | 'masak_lauk' | 'cek_tandon';
 export interface Assignment { assignment_id: string; date: string; member: string; task: Task }
 export interface ValidationError { row: number; message: string }
-export const TEAM = ['Ahmad', 'Natan', 'Arfan', 'Kezia'] as const;
-export const TASK_LABEL: Record<Task,string> = {masak_nasi:'Masak nasi',masak_lauk:'Masak lauk'};
+export const TEAM = ['Ahmad', 'Natan', 'Arfan', 'Kezia', 'Cahyo', 'Dinda'] as const;
+export const TASK_LABEL: Record<Task,string> = {masak_nasi:'Masak nasi',masak_lauk:'Masak lauk',cek_tandon:'Cek tandon'};
 export function validDate(value: string): boolean {
  if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value < '1900-01-01' || value > '9999-12-31') return false;
  const d = new Date(`${value}T12:00:00Z`);
@@ -33,12 +33,12 @@ export function parseSchedule(text: string): { rows: Assignment[]; errors: Valid
   if(ids.has(value.assignment_id)) errors.push({row,message:`ID duplikat: ${value.assignment_id}. Gunakan ID unik stabil.`});
   ids.add(value.assignment_id);
   if(!validDate(value.date)) errors.push({row,message:`Tanggal tidak valid: ${value.date}. Gunakan YYYY-MM-DD (1900–9999).`});
-  else if(weekday(value.date)===0) errors.push({row,message:'Minggu harus libur, hapus penugasan ini.'});
+  else if(weekday(value.date)===0&&value.task!=='cek_tandon') errors.push({row,message:'Minggu harus libur, hapus penugasan ini.'});
   if(!member) errors.push({row,message:`Anggota tidak dikenal: ${value.member||'(kosong)'}. Pilih ${TEAM.join(', ')}.`});
-  if(!['masak_nasi','masak_lauk'].includes(value.task)) errors.push({row,message:'task harus masak_nasi atau masak_lauk.'});
-  if(member==='Kezia'&&value.task!=='masak_nasi') errors.push({row,message:'Kezia hanya boleh masak_nasi.'});
-  const pair=`${value.date}/${member??value.member.toLowerCase()}`;
-  if(pairs.has(pair)) errors.push({row,message:'Anggota memiliki lebih dari satu tugas pada tanggal yang sama.'});
+  if(!['masak_nasi','masak_lauk','cek_tandon'].includes(value.task)) errors.push({row,message:'task harus masak_nasi, masak_lauk, atau cek_tandon.'});
+  if(member==='Kezia'&&value.task==='masak_lauk') errors.push({row,message:'Kezia hanya boleh masak_nasi.'});
+  const pair=`${value.date}/${member??value.member.toLowerCase()}/${value.task==='cek_tandon'?'tandon':'masak'}`;
+  if(pairs.has(pair)) errors.push({row,message:'Anggota memiliki tugas yang duplikat atau lebih dari satu tugas masak pada tanggal yang sama.'});
   pairs.add(pair);
   if(errors.length===start){
    const assignment={...value,member} as Assignment;
@@ -47,7 +47,9 @@ export function parseSchedule(text: string): { rows: Assignment[]; errors: Valid
   }
  }
  for(const [date,day] of days) {
-  if(day.rows.length!==3 || day.rows.filter(r=>r.task==='masak_nasi').length!==1 || day.rows.filter(r=>r.task==='masak_lauk').length!==2 || new Set(day.rows.map(r=>r.member)).size!==3)
+  const cooking=day.rows.filter(r=>r.task!=='cek_tandon');
+  if(day.rows.filter(r=>r.task==='cek_tandon').length>1) errors.push({row:day.lines[0],message:`${date}: maksimal satu petugas cek tandon per hari.`});
+  if(cooking.length&&(cooking.length!==3 || cooking.filter(r=>r.task==='masak_nasi').length!==1 || cooking.filter(r=>r.task==='masak_lauk').length!==2 || new Set(cooking.map(r=>r.member)).size!==3))
    errors.push({row:day.lines[0],message:`${date}: hari harus lengkap dengan 1 nasi + 2 lauk, tiga anggota berbeda.`});
  }
  if(!records.length) errors.push({row:2,message:'Dataset kosong. Tambahkan satu hari lengkap (3 penugasan).'});

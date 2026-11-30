@@ -69,6 +69,7 @@ svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;stroke-linecap:r
 .task{font-size:12px;line-height:18px;padding:1px 5px;border-radius:3px;display:inline-flex;gap:4px;max-width:100%;font-weight:500}
 .rice{background:var(--rice-soft);color:var(--task-rice)}
 .side{background:var(--side-soft);color:var(--task-side)}
+.tank{background:var(--primary-soft);color:var(--primary)}
 .day .task{flex-wrap:wrap;gap:0 4px;overflow-wrap:anywhere;text-align:left}
 .task-kind{font-weight:500}
 .task-names{font-size:11px;line-height:18px}

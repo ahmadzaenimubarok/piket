@@ -28,7 +28,8 @@ app.innerHTML=`<p id="loading" class="load-error" role="status">Memuat jadwal pi
 <div class="schedule-layout"><div><div id="calendar"></div><p id="month-empty" class="empty" hidden>Belum ada jadwal bulan ini.</p></div><aside id="day-detail" aria-label="Detail hari" tabindex="-1" hidden></aside></div>
 </section>
 <div class="export-bar"><a class="primary" id="google-shortcut" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v4m10-4v4M4 10h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1m7 7v5m-2.5-2.5h5"/></svg><span id="google-label">Tambahkan ke Google Calendar</span></a><button type="button" class="quiet export-fallback" id="export" aria-label="Unduh semua jadwal sebagai ICS">Unduh ICS</button></div>
-<div class="secondary-tools"><details class="recap"><summary>Rekap jadwal</summary><div class="recap-body"><p id="scope" class="scope"></p><p id="counts" class="muted small"></p><p id="next" class="small next"></p><p class="small muted">Minggu libur. Waktu mengikuti WIB.</p></div></details>
+<p class="small muted">Sudah berlangganan? Tidak perlu tambah lagi. Jadwal mengikuti pembaruan kalender; jangan impor ICS yang sama berulang.</p>
+<div class="secondary-tools"><details class="recap"><summary>Rekap jadwal</summary><div class="recap-body"><p id="scope" class="scope"></p><p id="counts" class="muted small"></p><p id="next" class="small next"></p><p class="small muted">Minggu libur masak; cek tandon tetap berjalan. Waktu mengikuti WIB.</p></div></details>
 <details class="data-tools"><summary>Kelola data</summary><div class="tools-body"><p>Impor hanya berlaku di browser ini. Untuk memperbarui jadwal publik, ganti CSV di hosting.</p><div class="tools-actions"><label class="file-label" for="csv-file">Import CSV</label><input id="csv-file" type="file" accept=".csv,text/csv"><a class="quiet" href="./data/template-jadwal.csv" download>Unduh template CSV</a><button type="button" class="quiet" id="reset" hidden>Reset ke jadwal publik</button></div><p class="small muted">UTF-8, maksimal 2 MB. Nomor baris mengacu ke record CSV, header = 1.</p><div id="import-preview" aria-live="polite"></div></div></details></div>
 </main></div>
 <dialog id="export-dialog" aria-labelledby="export-title"><div class="dialog-top"><h2 id="export-title">Tambahkan ke kalender</h2><button type="button" id="close-export" class="icon-button" aria-label="Tutup ekspor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="export-content"></div></dialog>
@@ -50,8 +51,9 @@ function renderDetail(){
  const close=button('Tutup',()=>{detailOpen=false;host.hidden=true;$('calendar').querySelector<HTMLButtonElement>(`[data-date="${selected}"]`)?.focus({preventScroll:true});},'quiet close-detail');host.append(close);
  const day=rows.filter(r=>r.date===selected);
  if(!day.length){host.append(el('p',weekday(selected)===0?'Minggu libur. Tidak ada tugas masak.':'Belum ada data untuk tanggal ini. Jangan diasumsikan sebagai hari libur.','detail-empty'));return;}
- for(const task of ['masak_nasi','masak_lauk'] as const){
-  const block=el('div',undefined,'detail-row');block.append(el('span',TASK_LABEL[task],`task ${task==='masak_nasi'?'rice':'side'}`));
+ for(const task of ['masak_nasi','masak_lauk','cek_tandon'] as const){
+  if(!day.some(r=>r.task===task))continue;
+  const block=el('div',undefined,'detail-row');block.append(el('span',TASK_LABEL[task],`task ${task==='masak_nasi'?'rice':task==='cek_tandon'?'tank':'side'}`));
   const names=day.filter(r=>r.task===task).map(r=>r.member+(member===r.member?' (dipilih)':''));
   block.append(el('p',names.join(' & ')));host.append(block);
  }
@@ -72,12 +74,12 @@ function render(){
  $('month-note').textContent=override?'Preview lokal':initialFallback?'Bulan terbaru tersedia':'';
  const s=summary(rows,member,month);
  $('scope').textContent=member?`Jadwal ${member}`:'Jadwal seluruh anggota';
- $('counts').textContent=`${monthLabel(month)} · ${s.rice} nasi · ${s.side} lauk · ${s.total} tugas${member?` · ${s.free} hari bebas piket`:''}`;
+ $('counts').textContent=`${monthLabel(month)} · ${s.rice} nasi · ${s.side} lauk · ${s.tank} cek tandon · ${s.total} tugas${member?` · ${s.free} hari bebas piket`:''}`;
  const duty=nextDuty(rows,member,today);
  $('next').textContent=duty?`Piket berikutnya: ${formatDate(duty.date,{weekday:'short',day:'numeric',month:'short'})}${member?' · '+TASK_LABEL[duty.task].toLowerCase():''}.`:'Belum ada jadwal berikutnya dalam dataset.';
  const current=rows.filter(r=>r.date===today);
  $('today-status').hidden=!current.length;
- $('today-status').replaceChildren(el('strong','Hari ini'),el('span',formatDate(today,{weekday:'long',day:'numeric',month:'long'})),el('span',current.length?current.map(r=>`${r.task==='masak_nasi'?'Nasi':'Lauk'}: ${r.member}`).join(' · '):weekday(today)===0?'Minggu libur':'Belum ada data','today-assignees'));
+ $('today-status').replaceChildren(el('strong','Hari ini'),el('span',formatDate(today,{weekday:'long',day:'numeric',month:'long'})),el('span',current.length?current.map(r=>`${r.task==='masak_nasi'?'Nasi':r.task==='cek_tandon'?'Tandon':'Lauk'}: ${r.member}`).join(' · '):weekday(today)===0?'Minggu libur':'Belum ada data','today-assignees'));
  const shortcut=$<HTMLAnchorElement>('google-shortcut');shortcut.href=member&&!override?subscriptionLinks(member,document.baseURI).google:'#';
  $('google-label').textContent=override?'Tambahkan ke kalender':'Tambahkan ke Google Calendar';
  $('reset').hidden=!override;
@@ -102,7 +104,7 @@ function renderExport(){
  host.append(el('p',`${member} · ${all.length} tugas · ${all.length?formatDate(all[0].date)+' – '+formatDate(all.at(-1)!.date):'Tidak ada tugas'}`,'export-summary'));
  if(!override){
   const links=subscriptionLinks(member,document.baseURI);const google=el('a','Buka Google Calendar','primary full');google.id='google-calendar';google.href=links.google;google.target='_blank';google.rel='noopener noreferrer';host.append(google);
-  host.append(el('p','Konfirmasi di Google untuk menambahkan kalender piket terpisah (read-only). Gunakan browser desktop jika aplikasi HP tidak mendukung.','small muted export-hint'));
+  host.append(el('p','Jika sudah berlangganan kalender Piket namamu, tidak perlu menambahkan lagi: jadwal diperbarui otomatis setelah Google menyegarkan feed. Untuk pertama kali, konfirmasi kalender terpisah (read-only) di Google; gunakan browser desktop.','small muted export-hint'));
   const fallback=el('details',undefined,'subscription-help');fallback.append(el('summary','Tidak terbuka? Pakai URL kalender'));const label=el('label','Google Calendar desktop → Kalender lain → Dari URL');label.htmlFor='feed-url';const input=el('input');input.type='text';input.id='feed-url';input.readOnly=true;input.value=links.feed;fallback.append(label,input);host.append(fallback);
  }
  if(override)host.append(el('p','Dataset lokal hanya tersedia di browser ini. Gunakan unduh ICS; Google tidak dapat membaca data lokal.','notice'));

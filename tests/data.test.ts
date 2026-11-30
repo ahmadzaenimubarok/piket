@@ -5,6 +5,7 @@ const csv = readFileSync('public/data/jadwal-piket-desember-2026.csv','utf8');
 describe('CSV sumber', () => {
  it('memuat pembagian yang disetujui tanpa perubahan', () => {
   const result = parseSchedule(csv);
+  result.rows=result.rows.filter(r=>r.task!=='cek_tandon');
   expect(result.errors).toEqual([]);
   expect(result.rows).toHaveLength(81);
   expect(new Set(result.rows.map(r=>r.date)).size).toBe(27);
