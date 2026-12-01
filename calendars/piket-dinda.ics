@@ -1,0 +1,103 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Piket Calendar//Jadwal Masak ID//ID
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Piket Dinda
+X-WR-TIMEZONE:Asia/Jakarta
+BEGIN:VEVENT
+UID:2026-12-02-dinda-cek_tandon@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261203
+SUMMARY:Cek tandon
+DESCRIPTION:Anggota: Dinda\nCek tandon\nKonteks: Asia/Jakarta. All-day meng
+ ikuti zona kalender penerima. Cek reminder H-1 18:00\; alarm dapat diabaik
+ an provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Cek tandon — Dinda
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-07-dinda-cek_tandon@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Cek tandon
+DESCRIPTION:Anggota: Dinda\nCek tandon\nKonteks: Asia/Jakarta. All-day meng
+ ikuti zona kalender penerima. Cek reminder H-1 18:00\; alarm dapat diabaik
+ an provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Cek tandon — Dinda
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-12-dinda-cek_tandon@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Cek tandon
+DESCRIPTION:Anggota: Dinda\nCek tandon\nKonteks: Asia/Jakarta. All-day meng
+ ikuti zona kalender penerima. Cek reminder H-1 18:00\; alarm dapat diabaik
+ an provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Cek tandon — Dinda
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-17-dinda-cek_tandon@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Cek tandon
+DESCRIPTION:Anggota: Dinda\nCek tandon\nKonteks: Asia/Jakarta. All-day meng
+ ikuti zona kalender penerima. Cek reminder H-1 18:00\; alarm dapat diabaik
+ an provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Cek tandon — Dinda
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-22-dinda-cek_tandon@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Cek tandon
+DESCRIPTION:Anggota: Dinda\nCek tandon\nKonteks: Asia/Jakarta. All-day meng
+ ikuti zona kalender penerima. Cek reminder H-1 18:00\; alarm dapat diabaik
+ an provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Cek tandon — Dinda
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-27-dinda-cek_tandon@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Cek tandon
+DESCRIPTION:Anggota: Dinda\nCek tandon\nKonteks: Asia/Jakarta. All-day meng
+ ikuti zona kalender penerima. Cek reminder H-1 18:00\; alarm dapat diabaik
+ an provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Cek tandon — Dinda
+END:VALARM
+END:VEVENT
+END:VCALENDAR

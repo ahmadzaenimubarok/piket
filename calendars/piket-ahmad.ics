@@ -1,0 +1,503 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Piket Calendar//Jadwal Masak ID//ID
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Piket Ahmad
+X-WR-TIMEZONE:Asia/Jakarta
+BEGIN:VEVENT
+UID:2026-12-01-ahmad-masak_nasi@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:Masak nasi
+DESCRIPTION:Anggota: Ahmad\nMasak nasi\nKonteks: Asia/Jakarta. All-day meng
+ ikuti zona kalender penerima. Cek reminder H-1 18:00\; alarm dapat diabaik
+ an provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak nasi — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-02-ahmad-masak_lauk@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261203
+SUMMARY:Masak lauk
+DESCRIPTION:Anggota: Ahmad\nMasak lauk\nPasangan lauk: Arfan\nKonteks: Asia
+ /Jakarta. All-day mengikuti zona kalender penerima. Cek reminder H-1 18:00
+ \; alarm dapat diabaikan provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak lauk — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-03-ahmad-cek_tandon@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:Cek tandon
+DESCRIPTION:Anggota: Ahmad\nCek tandon\nKonteks: Asia/Jakarta. All-day meng
+ ikuti zona kalender penerima. Cek reminder H-1 18:00\; alarm dapat diabaik
+ an provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Cek tandon — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-03-ahmad-masak_lauk@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:Masak lauk
+DESCRIPTION:Anggota: Ahmad\nMasak lauk\nPasangan lauk: Natan\nKonteks: Asia
+ /Jakarta. All-day mengikuti zona kalender penerima. Cek reminder H-1 18:00
+ \; alarm dapat diabaikan provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak lauk — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-05-ahmad-masak_nasi@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Masak nasi
+DESCRIPTION:Anggota: Ahmad\nMasak nasi\nKonteks: Asia/Jakarta. All-day meng
+ ikuti zona kalender penerima. Cek reminder H-1 18:00\; alarm dapat diabaik
+ an provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak nasi — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-07-ahmad-masak_lauk@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Masak lauk
+DESCRIPTION:Anggota: Ahmad\nMasak lauk\nPasangan lauk: Arfan\nKonteks: Asia
+ /Jakarta. All-day mengikuti zona kalender penerima. Cek reminder H-1 18:00
+ \; alarm dapat diabaikan provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak lauk — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-08-ahmad-cek_tandon@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Cek tandon
+DESCRIPTION:Anggota: Ahmad\nCek tandon\nKonteks: Asia/Jakarta. All-day meng
+ ikuti zona kalender penerima. Cek reminder H-1 18:00\; alarm dapat diabaik
+ an provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Cek tandon — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-08-ahmad-masak_lauk@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Masak lauk
+DESCRIPTION:Anggota: Ahmad\nMasak lauk\nPasangan lauk: Natan\nKonteks: Asia
+ /Jakarta. All-day mengikuti zona kalender penerima. Cek reminder H-1 18:00
+ \; alarm dapat diabaikan provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak lauk — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-09-ahmad-masak_lauk@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:Masak lauk
+DESCRIPTION:Anggota: Ahmad\nMasak lauk\nPasangan lauk: Arfan\nKonteks: Asia
+ /Jakarta. All-day mengikuti zona kalender penerima. Cek reminder H-1 18:00
+ \; alarm dapat diabaikan provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak lauk — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-10-ahmad-masak_nasi@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Masak nasi
+DESCRIPTION:Anggota: Ahmad\nMasak nasi\nKonteks: Asia/Jakarta. All-day meng
+ ikuti zona kalender penerima. Cek reminder H-1 18:00\; alarm dapat diabaik
+ an provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak nasi — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-11-ahmad-masak_lauk@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Masak lauk
+DESCRIPTION:Anggota: Ahmad\nMasak lauk\nPasangan lauk: Arfan\nKonteks: Asia
+ /Jakarta. All-day mengikuti zona kalender penerima. Cek reminder H-1 18:00
+ \; alarm dapat diabaikan provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak lauk — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-12-ahmad-masak_lauk@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Masak lauk
+DESCRIPTION:Anggota: Ahmad\nMasak lauk\nPasangan lauk: Natan\nKonteks: Asia
+ /Jakarta. All-day mengikuti zona kalender penerima. Cek reminder H-1 18:00
+ \; alarm dapat diabaikan provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak lauk — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-13-ahmad-cek_tandon@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Cek tandon
+DESCRIPTION:Anggota: Ahmad\nCek tandon\nKonteks: Asia/Jakarta. All-day meng
+ ikuti zona kalender penerima. Cek reminder H-1 18:00\; alarm dapat diabaik
+ an provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Cek tandon — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-14-ahmad-masak_lauk@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Masak lauk
+DESCRIPTION:Anggota: Ahmad\nMasak lauk\nPasangan lauk: Natan\nKonteks: Asia
+ /Jakarta. All-day mengikuti zona kalender penerima. Cek reminder H-1 18:00
+ \; alarm dapat diabaikan provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak lauk — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-15-ahmad-masak_nasi@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Masak nasi
+DESCRIPTION:Anggota: Ahmad\nMasak nasi\nKonteks: Asia/Jakarta. All-day meng
+ ikuti zona kalender penerima. Cek reminder H-1 18:00\; alarm dapat diabaik
+ an provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak nasi — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-16-ahmad-masak_lauk@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Masak lauk
+DESCRIPTION:Anggota: Ahmad\nMasak lauk\nPasangan lauk: Arfan\nKonteks: Asia
+ /Jakarta. All-day mengikuti zona kalender penerima. Cek reminder H-1 18:00
+ \; alarm dapat diabaikan provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak lauk — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-17-ahmad-masak_lauk@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Masak lauk
+DESCRIPTION:Anggota: Ahmad\nMasak lauk\nPasangan lauk: Natan\nKonteks: Asia
+ /Jakarta. All-day mengikuti zona kalender penerima. Cek reminder H-1 18:00
+ \; alarm dapat diabaikan provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak lauk — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-18-ahmad-cek_tandon@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Cek tandon
+DESCRIPTION:Anggota: Ahmad\nCek tandon\nKonteks: Asia/Jakarta. All-day meng
+ ikuti zona kalender penerima. Cek reminder H-1 18:00\; alarm dapat diabaik
+ an provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Cek tandon — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-19-ahmad-masak_nasi@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Masak nasi
+DESCRIPTION:Anggota: Ahmad\nMasak nasi\nKonteks: Asia/Jakarta. All-day meng
+ ikuti zona kalender penerima. Cek reminder H-1 18:00\; alarm dapat diabaik
+ an provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak nasi — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-21-ahmad-masak_lauk@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Masak lauk
+DESCRIPTION:Anggota: Ahmad\nMasak lauk\nPasangan lauk: Arfan\nKonteks: Asia
+ /Jakarta. All-day mengikuti zona kalender penerima. Cek reminder H-1 18:00
+ \; alarm dapat diabaikan provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak lauk — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-22-ahmad-masak_lauk@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Masak lauk
+DESCRIPTION:Anggota: Ahmad\nMasak lauk\nPasangan lauk: Natan\nKonteks: Asia
+ /Jakarta. All-day mengikuti zona kalender penerima. Cek reminder H-1 18:00
+ \; alarm dapat diabaikan provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak lauk — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-23-ahmad-cek_tandon@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Cek tandon
+DESCRIPTION:Anggota: Ahmad\nCek tandon\nKonteks: Asia/Jakarta. All-day meng
+ ikuti zona kalender penerima. Cek reminder H-1 18:00\; alarm dapat diabaik
+ an provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Cek tandon — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-23-ahmad-masak_lauk@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Masak lauk
+DESCRIPTION:Anggota: Ahmad\nMasak lauk\nPasangan lauk: Arfan\nKonteks: Asia
+ /Jakarta. All-day mengikuti zona kalender penerima. Cek reminder H-1 18:00
+ \; alarm dapat diabaikan provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak lauk — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-24-ahmad-masak_nasi@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Masak nasi
+DESCRIPTION:Anggota: Ahmad\nMasak nasi\nKonteks: Asia/Jakarta. All-day meng
+ ikuti zona kalender penerima. Cek reminder H-1 18:00\; alarm dapat diabaik
+ an provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak nasi — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-25-ahmad-masak_lauk@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Masak lauk
+DESCRIPTION:Anggota: Ahmad\nMasak lauk\nPasangan lauk: Arfan\nKonteks: Asia
+ /Jakarta. All-day mengikuti zona kalender penerima. Cek reminder H-1 18:00
+ \; alarm dapat diabaikan provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak lauk — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-26-ahmad-masak_lauk@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Masak lauk
+DESCRIPTION:Anggota: Ahmad\nMasak lauk\nPasangan lauk: Natan\nKonteks: Asia
+ /Jakarta. All-day mengikuti zona kalender penerima. Cek reminder H-1 18:00
+ \; alarm dapat diabaikan provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak lauk — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-28-ahmad-cek_tandon@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Cek tandon
+DESCRIPTION:Anggota: Ahmad\nCek tandon\nKonteks: Asia/Jakarta. All-day meng
+ ikuti zona kalender penerima. Cek reminder H-1 18:00\; alarm dapat diabaik
+ an provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Cek tandon — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-28-ahmad-masak_lauk@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Masak lauk
+DESCRIPTION:Anggota: Ahmad\nMasak lauk\nPasangan lauk: Natan\nKonteks: Asia
+ /Jakarta. All-day mengikuti zona kalender penerima. Cek reminder H-1 18:00
+ \; alarm dapat diabaikan provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak lauk — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-29-ahmad-masak_nasi@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Masak nasi
+DESCRIPTION:Anggota: Ahmad\nMasak nasi\nKonteks: Asia/Jakarta. All-day meng
+ ikuti zona kalender penerima. Cek reminder H-1 18:00\; alarm dapat diabaik
+ an provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak nasi — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-30-ahmad-masak_lauk@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Masak lauk
+DESCRIPTION:Anggota: Ahmad\nMasak lauk\nPasangan lauk: Arfan\nKonteks: Asia
+ /Jakarta. All-day mengikuti zona kalender penerima. Cek reminder H-1 18:00
+ \; alarm dapat diabaikan provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak lauk — Ahmad
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-31-ahmad-masak_lauk@piket-calendar.local
+DTSTAMP:20261130T074206Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Masak lauk
+DESCRIPTION:Anggota: Ahmad\nMasak lauk\nPasangan lauk: Natan\nKonteks: Asia
+ /Jakarta. All-day mengikuti zona kalender penerima. Cek reminder H-1 18:00
+ \; alarm dapat diabaikan provider.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT6H
+DESCRIPTION:Besok: Masak lauk — Ahmad
+END:VALARM
+END:VEVENT
+END:VCALENDAR
