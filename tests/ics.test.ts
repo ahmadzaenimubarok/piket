@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {parseSchedule,type Assignment} from '../src/data';
 import {exportICS,escapeICS,foldLine} from '../src/ics';
 const rows=parseSchedule(readFileSync('public/data/jadwal-piket-desember-2026.csv','utf8')).rows;
-it.each([['Ahmad',31],['Natan',31],['Arfan',31],['Kezia',6],['Cahyo',7],['Dinda',6]])('ekspor %s satu ICS lengkap (%i event), UID stabil dan alarm jujur',(member,count)=>{
+it.each([['Ahmad',34],['Natan',21],['Arfan',35],['Kezia',7],['Cahyo',8],['Dinda',7]])('ekspor %s satu ICS lengkap (%i event), UID stabil dan alarm jujur',(member,count)=>{
  const result=exportICS(rows,member as string,undefined,new Date('2026-11-27T01:00:00Z'));
  const text=result.content;
  expect(text.match(/BEGIN:VEVENT/g)).toHaveLength(count as number);
@@ -18,14 +18,14 @@ it.each([['Ahmad',31],['Natan',31],['Arfan',31],['Kezia',6],['Cahyo',7],['Dinda'
  const own=rows.filter(r=>r.member===member);
  expect(result.filename).toBe(`piket-${(member as string).toLowerCase()}-${own[0].date}_${own.at(-1)!.date}.ics`);
  expect(text.match(/UID:.+/g)).toEqual(exportICS(rows,member as string).content.match(/UID:.+/g));
- if(['Ahmad','Natan','Arfan','Cahyo'].includes(member as string)) expect(text).toContain('DTSTART;VALUE=DATE:20261231\r\nDTEND;VALUE=DATE:20270101');
+ if(['Ahmad','Arfan','Cahyo'].includes(member as string)) expect(text).toContain('DTSTART;VALUE=DATE:20261231\r\nDTEND;VALUE=DATE:20270101');
  for(const line of text.split('\r\n'))expect(Buffer.byteLength(line)).toBeLessThanOrEqual(75);
 });
 it('tidak mengekspor semua tim dan mendukung seluruh rentang lintas bulan',()=>{
  expect(()=>exportICS(rows,'')).toThrow();
  const extra:Assignment[] = rows.filter(r=>r.task!=='cek_tandon').slice(0,3).map(r=>({...r,date:'2027-01-01',assignment_id:r.assignment_id+'-jan'}));
- expect(exportICS([...rows,...extra],'Ahmad').content.match(/BEGIN:VEVENT/g)).toHaveLength(32);
- expect(exportICS([...rows,...extra],'Ahmad','2026-12').content.match(/BEGIN:VEVENT/g)).toHaveLength(31);
+ expect(exportICS([...rows,...extra],'Ahmad').content.match(/BEGIN:VEVENT/g)).toHaveLength(35);
+ expect(exportICS([...rows,...extra],'Ahmad','2026-12').content.match(/BEGIN:VEVENT/g)).toHaveLength(34);
  expect(()=>exportICS(rows,'Kezia','2027-01')).toThrow();
 });
 it('escaping dan folding UTF-8 tidak merusak multibyte',()=>{

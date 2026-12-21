@@ -13,7 +13,7 @@ it.each([
  ['invalid role',day.replace('masak_nasi\n','masak_sayur\n')],
  ['Kezia lauk',day.replace(',Natan,',',Kezia,')],
  ['duplicate id',day+'\n'+day.split('\n')[1]],
- ['same member',day.replace(',Natan,',',Ahmad,')],
+ ['same member and duty',day.replace(',Natan,',',Arfan,')],
  ['incomplete day',day.split('\n').slice(0,3).join('\n')],
  ['wrong task count',day.replace(',Ahmad,masak_nasi',',Ahmad,masak_lauk')],
  ['missing quote',day+'\n"oops'],

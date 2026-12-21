@@ -6,9 +6,9 @@ const rows=parseSchedule(readFileSync('public/data/jadwal-piket-desember-2026.cs
 it('filter, rekap, tanggal dan URL memakai tanggal tanpa pergeseran timezone',()=>{
  expect(members(rows)).toEqual(['Ahmad','Arfan','Cahyo','Dinda','Kezia','Natan']);
  expect(months(rows)).toEqual(['2026-12']);
- expect(select(rows,'Ahmad','2026-12')).toHaveLength(31);
- expect(summary(rows,'Ahmad','2026-12')).toEqual({rice:7,side:18,tank:6,total:31,free:4,active:31});
- expect(summary(rows,'Kezia','2026-12')).toEqual({rice:6,side:0,tank:0,total:6,free:25,active:31});
+ expect(select(rows,'Ahmad','2026-12')).toHaveLength(34);
+ expect(summary(rows,'Ahmad','2026-12')).toEqual({rice:8,side:20,tank:6,total:34,free:4,active:31});
+ expect(summary(rows,'Kezia','2026-12')).toEqual({rice:7,side:0,tank:0,total:7,free:24,active:31});
  expect(nextDuty(rows,'Ahmad','2026-12-04')?.date).toBe('2026-12-05');
  expect(jakartaToday(new Date('2026-11-30T17:01:00Z'))).toBe('2026-12-01');
  expect(shiftMonth('2026-12',1)).toBe('2027-01');

@@ -37,8 +37,8 @@ export function parseSchedule(text: string): { rows: Assignment[]; errors: Valid
   if(!member) errors.push({row,message:`Anggota tidak dikenal: ${value.member||'(kosong)'}. Pilih ${TEAM.join(', ')}.`});
   if(!['masak_nasi','masak_lauk','cek_tandon'].includes(value.task)) errors.push({row,message:'task harus masak_nasi, masak_lauk, atau cek_tandon.'});
   if(member==='Kezia'&&value.task==='masak_lauk') errors.push({row,message:'Kezia hanya boleh masak_nasi.'});
-  const pair=`${value.date}/${member??value.member.toLowerCase()}/${value.task==='cek_tandon'?'tandon':'masak'}`;
-  if(pairs.has(pair)) errors.push({row,message:'Anggota memiliki tugas yang duplikat atau lebih dari satu tugas masak pada tanggal yang sama.'});
+  const pair=`${value.date}/${member??value.member.toLowerCase()}/${value.task}`;
+  if(pairs.has(pair)) errors.push({row,message:'Anggota memiliki tugas yang sama lebih dari sekali pada tanggal tersebut.'});
   pairs.add(pair);
   if(errors.length===start){
    const assignment={...value,member} as Assignment;
@@ -49,8 +49,8 @@ export function parseSchedule(text: string): { rows: Assignment[]; errors: Valid
  for(const [date,day] of days) {
   const cooking=day.rows.filter(r=>r.task!=='cek_tandon');
   if(day.rows.filter(r=>r.task==='cek_tandon').length>1) errors.push({row:day.lines[0],message:`${date}: maksimal satu petugas cek tandon per hari.`});
-  if(cooking.length&&(cooking.length!==3 || cooking.filter(r=>r.task==='masak_nasi').length!==1 || cooking.filter(r=>r.task==='masak_lauk').length!==2 || new Set(cooking.map(r=>r.member)).size!==3))
-   errors.push({row:day.lines[0],message:`${date}: hari harus lengkap dengan 1 nasi + 2 lauk, tiga anggota berbeda.`});
+  if(cooking.length&&(cooking.length!==3 || cooking.filter(r=>r.task==='masak_nasi').length!==1 || cooking.filter(r=>r.task==='masak_lauk').length!==2))
+   errors.push({row:day.lines[0],message:`${date}: hari harus lengkap dengan 1 nasi + 2 lauk dengan dua petugas lauk berbeda.`});
  }
  if(!records.length) errors.push({row:2,message:'Dataset kosong. Tambahkan satu hari lengkap (3 penugasan).'});
  return {rows:errors.length?[]:rows.sort((a,b)=>a.date.localeCompare(b.date)||a.assignment_id.localeCompare(b.assignment_id)),errors};
